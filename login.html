@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Integrated Health System</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f4c81,#4facfe);
+overflow:hidden;
+}
+
+/* Floating circles */
+
+.circle1,.circle2{
+position:absolute;
+border-radius:50%;
+filter:blur(60px);
+opacity:.5;
+}
+
+.circle1{
+width:250px;
+height:250px;
+background:#ff6ec7;
+top:50px;
+left:80px;
+}
+
+.circle2{
+width:300px;
+height:300px;
+background:#00f2fe;
+bottom:50px;
+right:100px;
+}
+
+/* Login Card */
+
+.container{
+width:430px;
+padding:35px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+color:white;
+z-index:1;
+}
+
+.logo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.logo i{
+font-size:55px;
+}
+
+.logo h1{
+font-size:30px;
+margin-top:10px;
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+.input-box{
+position:relative;
+margin-bottom:18px;
+}
+
+.input-box i{
+position:absolute;
+left:15px;
+top:14px;
+color:#0f4c81;
+}
+
+.input-box input{
+width:100%;
+padding:12px 12px 12px 45px;
+border:none;
+outline:none;
+border-radius:10px;
+font-size:15px;
+}
+
+.input-box input:focus{
+box-shadow:0 0 10px #4facfe;
+}
+
+.btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#0f4c81;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:#08345b;
+}
+
+.forgot{
+text-align:center;
+margin-top:15px;
+}
+
+.forgot a{
+color:white;
+font-weight:bold;
+text-decoration:none;
+}
+
+.forgot a:hover{
+text-decoration:underline;
+}
+
+.register{
+text-align:center;
+margin-top:18px;
+}
+
+.register a{
+color:white;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="circle1"></div>
+<div class="circle2"></div>
+
+<div class="container">
+
+<div class="logo">
+<i class="fa-solid fa-heart-pulse"></i>
+<h1>Integrated Health System</h1>
+</div>
+
+<h2>Login</h2>
+
+<form onsubmit="loginUser(); return false;">
+
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+<input type="email"
+id="login_email"
+placeholder="Enter Email"
+required>
+</div>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password"
+id="login_pass"
+placeholder="Enter Password"
+required>
+</div>
+
+<button class="btn">
+Login
+</button>
+
+<div class="forgot">
+<a href="forgot.html">Forgot Password?</a>
+</div>
+
+</form>
+
+<div class="register">
+Don't have an account?
+<a href="registration.html">Create One</a>
+</div>
+
+</div>
+
+<script>
+
+function loginUser(){
+
+let email=document.getElementById("login_email").value;
+let pass=document.getElementById("login_pass").value;
+
+let savedEmail=localStorage.getItem("user_email");
+let savedPass=localStorage.getItem("user_pass");
+
+if(email===savedEmail && pass===savedPass){
+
+alert("Login Successful");
+
+window.location.href="index.html";
+
+}
+else{
+
+alert("Wrong Email or Password");
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

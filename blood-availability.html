@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blood Availability</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#0f4c81,#4facfe);
+padding:30px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:25px;
+font-size:42px;
+}
+
+.top-buttons{
+display:flex;
+justify-content:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:25px;
+}
+
+.btn{
+padding:12px 20px;
+border:none;
+border-radius:10px;
+background:#0f4c81;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:#08345b;
+transform:translateY(-2px);
+}
+
+.form-box{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+select,input{
+padding:14px;
+border:none;
+border-radius:12px;
+font-size:16px;
+outline:none;
+}
+
+.search-btn{
+width:220px;
+margin:15px auto;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#00c853;
+color:white;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.search-btn:hover{
+background:#009624;
+}
+
+.section-title{
+margin-top:25px;
+margin-bottom:15px;
+font-size:28px;
+text-align:center;
+}
+
+.result-card{
+background:rgba(255,255,255,.15);
+padding:18px;
+border-radius:15px;
+margin-bottom:15px;
+border-left:5px solid #00ff9d;
+}
+
+.result-card p{
+margin:5px 0;
+}
+
+hr{
+border:none;
+height:1px;
+background:rgba(255,255,255,.2);
+margin:15px 0;
+}
+
+.back-home{
+display:block;
+margin:20px auto 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🩸 Blood Availability Check</h1>
+
+<div class="top-buttons">
+<button class="btn" onclick="location.href='add-hospital.html'">
+➕ Add Hospital / Blood Bank
+</button>
+
+<button class="btn" onclick="location.href='manage-hospitals.html'">
+⚙ Manage Hospitals
+</button>
+
+<button class="btn" onclick="location.href='index.html'">
+🏠 Home
+</button>
+
+<div class="form-box">
+
+<select id="group">
+<option value="">Select Blood Group</option>
+<option>A+</option>
+<option>A-</option>
+<option>B+</option>
+<option>B-</option>
+<option>O+</option>
+<option>O-</option>
+<option>AB+</option>
+<option>AB-</option>
+</select>
+
+<input
+id="city"
+placeholder="Enter City or Pincode">
+
+<button class="search-btn" onclick="search()">
+🔍 Check Availability
+</button>
+
+</div>
+
+<h2 class="section-title">📋 Results</h2>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function loadHospitals(){
+return JSON.parse(localStorage.getItem("liveHospitals") || "[]");
+}
+
+function loadDonors(){
+return JSON.parse(localStorage.getItem("donors") || "[]");
+}
+
+function search(){
+
+let g=document.getElementById("group").value;
+let c=document.getElementById("city").value.toLowerCase();
+
+let out="";
+
+let hospitals=loadHospitals();
+let donors=loadDonors();
+
+out+="<h2 class='section-title'>🏥 Hospitals / Blood Banks</h2>";
+
+let foundHosp=0;
+
+hospitals.forEach(h=>{
+
+if(
+(c=="" || h.city.includes(c) || h.pincode.includes(c))
+&&
+(g=="" || h.blood[g]!==undefined)
+){
+
+foundHosp++;
+
+let units=h.blood[g] || 0;
+
+out+=`
+<div class="result-card">
+
+<p><b>🏥 ${h.name}</b></p>
+<p>📍 ${h.city} - ${h.pincode}</p>
+<p>👨‍⚕️ Staff: ${h.staff}</p>
+<p>📞 ${h.phone}</p>
+<p>✉️ ${h.email}</p>
+<p>🩸 Blood Group: ${g=="" ? "All Groups" : g}</p>
+<p>🧪 Units Available: <b>${units}</b></p>
+<p>💰 Price per Unit: ₹${h.price || "N/A"}</p>
+
+</div>
+`;
+}
+
+});
+
+if(foundHosp==0){
+out+="<div class='result-card'>❌ No hospitals found</div>";
+}
+
+out+="<h2 class='section-title'>🧑‍🤝‍🧑 Matching Donors</h2>";
+
+let foundDonor=0;
+
+donors.forEach(d=>{
+
+if(
+(g=="" || d.group==g)
+&&
+d.city.toLowerCase().includes(c)
+){
+
+foundDonor++;
+
+out+=`
+<div class="result-card">
+
+<p><b>👤 ${d.name}</b></p>
+<p>🩸 ${d.group}</p>
+<p>📞 ${d.phone}</p>
+
+</div>
+`;
+}
+
+});
+
+if(foundDonor==0){
+out+="<div class='result-card'>❌ No matching donors found</div>";
+}
+
+document.getElementById("output").innerHTML=out;
+
+}
+
+</script>
+
+</body>
+</html>

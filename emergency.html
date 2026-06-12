@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Emergency Help</title>
+
+<style>
+body{text-align:center;background:#fff3f3;font-family:Arial;}
+.container{width:700px;margin:40px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 0 12px gray;}
+button{padding:10px 16px;border:none;background:red;color:white;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<h1>🚑 Emergency Help Request</h1>
+
+<div class="container">
+
+<select id="help">
+<option>Ambulance</option>
+<option>Oxygen Cylinder</option>
+<option>ICU Bed</option>
+</select>
+
+<br><br>
+
+<button onclick="request()">Send Request</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function request(){
+ let h=document.getElementById("help").value;
+
+ document.getElementById("msg").innerHTML =
+ "🚨 " + h + " request sent successfully! Help is on the way.";
+}
+</script>
+
+</body>
+</html>

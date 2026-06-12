@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Organ Donation</title>
+
+<style>
+body{text-align:center;background:#fff3ff;font-family:Arial;}
+.container{width:700px;margin:40px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 0 12px gray;}
+input,select{width:90%;padding:8px;margin-top:8px;}
+button{padding:10px 16px;border:none;background:#8e44ad;color:white;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<h1>🫀 Organ Donation Registration</h1>
+
+<div class="container">
+
+<input id="donor" placeholder="Enter Full Name">
+
+<select id="organ">
+<option>Eyes</option>
+<option>Kidney</option>
+<option>Liver</option>
+<option>Heart</option>
+</select>
+
+<button onclick="donate()">Submit</button>
+
+<p id="done"></p>
+
+</div>
+
+<script>
+function donate(){
+ let n=document.getElementById("donor").value;
+ let o=document.getElementById("organ").value;
+
+ document.getElementById("done").innerHTML =
+ "✔ Thank you " + n + ", you registered to donate " + o;
+}
+</script>
+
+</body>
+</html>

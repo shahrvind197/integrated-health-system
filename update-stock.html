@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Update Stock</title>
+</head>
+
+<body>
+
+<h1>Update Blood Stock</h1>
+
+<h3 id="hname"></h3>
+
+<select id="group">
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option>
+<option>AB+</option><option>AB-</option>
+</select><br><br>
+
+<input id="units" type="number" placeholder="Units available"><br><br>
+
+<button onclick="save()">Save</button>
+
+<p id="msg"></p>
+
+<script>
+
+let hospital = localStorage.getItem("loggedHospital");
+
+if(!hospital){
+    document.body.innerHTML = "<h2>Please login first</h2><a href='hospital-login.html'>Go to Login</a>";
+}else{
+    document.getElementById("hname").innerHTML = "Hospital: " + hospital;
+}
+
+function save(){
+
+ let g = document.getElementById("group").value;
+ let u = document.getElementById("units").value;
+
+ let record = {hospital:hospital, group:g, units:u};
+
+ let all = JSON.parse(localStorage.getItem("stock") || "[]");
+
+ all.push(record);
+
+ localStorage.setItem("stock", JSON.stringify(all));
+
+ document.getElementById("msg").innerHTML = "Stock saved successfully";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f4c81,#4facfe);
+}
+
+.container{
+width:500px;
+padding:35px;
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(15px);
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+color:white;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+margin-bottom:20px;
+}
+
+.input-box{
+position:relative;
+margin-bottom:15px;
+}
+
+.input-box i{
+position:absolute;
+left:15px;
+top:14px;
+color:#0f4c81;
+}
+
+.input-box input{
+width:100%;
+padding:12px 12px 12px 45px;
+border:none;
+outline:none;
+border-radius:10px;
+font-size:15px;
+}
+
+.btn{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#0f4c81;
+color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+background:#08345b;
+}
+
+.eye{
+position:absolute;
+right:15px;
+top:14px;
+cursor:pointer;
+color:#0f4c81;
+}
+
+#strength{
+text-align:center;
+font-weight:bold;
+margin-top:5px;
+}
+
+#email_status,
+#otp_status,
+#lock_status{
+text-align:center;
+margin-top:5px;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔐 Forgot Password</h1>
+
+<p class="subtitle">
+Enter your email, verify OTP and reset password.
+</p>
+
+<div class="input-box">
+<i class="fa-solid fa-envelope"></i>
+<input type="email"
+id="fp_email"
+placeholder="Enter Email"
+onblur="verifyEmail()">
+</div>
+
+<p id="email_status"></p>
+
+<button class="btn" onclick="generateOTP()">
+Send OTP
+</button>
+
+<div class="input-box" style="margin-top:15px;">
+<i class="fa-solid fa-key"></i>
+<input type="text"
+id="otp_enter"
+placeholder="Enter OTP">
+</div>
+
+<p id="otp_status"></p>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password"
+id="fp_pass"
+placeholder="New Password"
+onkeyup="checkStrength()">
+
+<span class="eye"
+onclick="togglePass('fp_pass')">
+👁️
+</span>
+</div>
+
+<p id="strength"></p>
+
+<div class="input-box">
+<i class="fa-solid fa-lock"></i>
+<input type="password"
+id="fp_cpass"
+placeholder="Confirm Password">
+
+<span class="eye"
+onclick="togglePass('fp_cpass')">
+👁️
+</span>
+</div>
+
+<button class="btn" onclick="resetPass()">
+Reset Password
+</button>
+
+<p id="lock_status"></p>
+
+<button class="btn"
+onclick="location.href='login.html'">
+Back to Login
+</button>
+
+</div>
+
+<!-- Paste your existing JavaScript here -->
+
+</body>
+</html>

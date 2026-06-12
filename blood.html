@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blood Availability Check</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#e8f7ff;
+  text-align:center;
+}
+
+.main{
+  width:950px;
+  margin:20px auto;
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 0 14px rgba(0,0,0,.25);
+}
+
+.card{
+  background:#f5fbff;
+  padding:12px;
+  border-radius:12px;
+  margin-top:10px;
+  box-shadow:0 0 8px rgba(0,0,0,.2);
+  text-align:left;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+input,select{
+  width:95%;
+  padding:10px;
+  margin-top:8px;
+  border-radius:8px;
+  border:1px solid gray;
+}
+
+button{
+  padding:10px 16px;
+  background:#0f4c81;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin:3px;
+}
+
+.badge{
+  padding:4px 8px;
+  border-radius:6px;
+  color:white;
+}
+
+.ok{ background:green; }
+.low{ background:orange; }
+.none{ background:red; }
+</style>
+</head>
+
+<body>
+
+<h1>🩸 Blood Availability Check</h1>
+
+<div class="main">
+
+<select id="group">
+<option value="">Select Blood Group</option>
+<option>A+</option><option>A-</option>
+<option>B+</option><option>B-</option>
+<option>O+</option><option>O-</option>
+<option>AB+</option><option>AB-</option>
+</select>
+
+<input id="search" placeholder="Enter city / pincode / hospital name">
+
+<button onclick="findBlood()">Check Availability</button>
+
+<h3>📍 Your Location</h3>
+<p id="loc">Detecting...</p>
+
+<h2>📝 Results</h2>
+<div id="output"></div>
+
+</div>
+
+<script>
+
+// ================= DEFAULT HOSPITALS ==================
+let defaultHospitals = [
+{
+ name:"Baptist Hospital",
+ city:"bengaluru",
+ pincode:"560024",
+ lat:13.0453, lon:77.5890,
+ staff:"Dr. Naveen Thomas",
+ phone:"080-2202-4700",
+ email:"info@baptist.com",
+ price:1400,
+ img:"https://images.unsplash.com/photo-1586773860418-d37222d8fce3",
+ blood:{"A+":12,"B+":9,"O+":7,"AB+":4}
+},
+{
+ name:"Aster CMI Hospital",
+ city:"bengaluru",
+ pincode:"560024",
+ lat:13.0465, lon:77.5894,
+ staff:"Dr. Nitish",
+ phone:"080-4344-1000",
+ email:"contact@aster.com",
+ price:1500,
+ img:"https://images.unsplash.com/photo-1579684385127-1ef15d508118",
+ blood:{"A+":6,"A-":1,"O+":3,"AB-":0}
+}
+];
+
+// LOAD STORAGE OR DEFAULT
+let hospitals = JSON.parse(localStorage.getItem("liveHospitals") || "null") || defaultHospitals;
+
+// ================= DISTANCE FUNCTION ==================
+function distance(lat1,lon1,lat2,lon2){
+ let R=6371;
+ let dLat=(lat2-lat1)*Math.PI/180;
+ let dLon=(lon2-lon1)*Math.PI/180;
+ let a=0.5-Math.cos(dLat)/2+
+ Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*(1-Math.cos(dLon))/2;
+ return R*2*Math.asin(Math.sqrt(a));
+}
+
+// ================= MAIN FUNCTION ==================
+function findBlood(){
+
+ let group = document.getElementById("group").value;
+ let text = document.getElementById("search").value.toLowerCase();
+
+ navigator.geolocation.getCurrentPosition(pos=>{
+
+  let ulat=pos.coords.latitude;
+  let ulon=pos.coords.longitude;
+
+  document.getElementById("loc").innerHTML =
+   `Latitude: ${ulat.toFixed(4)} | Longitude: ${ulon.toFixed(4)}`;
+
+  showResults(ulat,ulon);
+
+ }, ()=>{
+   document.getElementById("loc").innerHTML =
+   "Location permission denied — showing without distance.";
+   showResults(null,null);
+ });
+
+ function showResults(ulat,ulon){
+
+  let out="";
+
+  let filtered = hospitals.filter(h =>
+    h.name.toLowerCase().includes(text) ||
+    h.city.toLowerCase().includes(text) ||
+    h.pincode.includes(text)
+  );
+
+  // SORT BY DISTANCE
+  if(ulat && ulon){
+    filtered.sort((a,b)=>{
+      return distance(ulat,ulon,a.lat,a.lon) -
+             distance(ulat,ulon,b.lat,b.lon);
+    });
+  }
+
+  filtered.forEach(h=>{
+
+    if(group && (!h.blood[group] || h.blood[group] == 0)) return;
+
+    let units = group ? (h.blood[group] || 0) : "Select group";
+
+    let status="", css="";
+    if(units==="Select group"){status="Select blood group"; css="ok";}
+    else if(units>10){status="Available"; css="ok";}
+    else if(units>0){status="Limited"; css="low";}
+    else{status="Not Available"; css="none";}
+
+    let dist = (ulat && ulon)? 
+      distance(ulat,ulon,h.lat,h.lon).toFixed(2)+" km":"N/A";
+
+    out += `
+    <div class="card">
+
+    ${h.img ? `<img src="${h.img}">` : ""}
+
+    <h3>${h.name}</h3>
+    <span class="badge ${css}">${status}</span><br><br>
+
+    🩸 Group Requested: <b>${group || "select"}</b><br>
+    🧪 Units Available: <b>${units}</b><br>
+    💰 Price per unit: ₹${h.price}<br><br>
+
+    📍 ${h.city} - ${h.pincode}<br>
+    📏 Distance from you: <b>${dist}</b><br><br>
+
+    👨‍⚕️ Staff: ${h.staff}<br>
+    📞 ${h.phone}<br>
+    ✉️ ${h.email}<br><br>
+
+    <button onclick="window.open('https://www.google.com/maps?q=${h.lat},${h.lon}')">
+    📍 Open in Google Maps
+    </button>
+
+    </div>
+    `;
+  });
+
+  if(out=="") out="❌ No hospital / blood bank found";
+
+  document.getElementById("output").innerHTML = out;
+ }
+
+}
+
+</script>
+
+</body>
+</html>

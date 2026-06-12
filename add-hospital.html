@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Add New Hospital / Blood Bank</title>
+
+<style>
+body{
+  font-family: Arial;
+  background:#e8f7ff;
+  text-align:center;
+}
+
+.box{
+  width:850px;
+  margin:25px auto;
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 0 12px rgba(0,0,0,.25);
+}
+
+input,select{
+  width:90%;
+  padding:8px;
+  margin-top:8px;
+  border-radius:6px;
+  border:1px solid gray;
+}
+
+button{
+  padding:10px 16px;
+  background:#0f4c81;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏥 Add Hospital / Blood Bank</h1>
+
+<div class="box">
+
+<input id="name" placeholder="Hospital / Blood Bank Name">
+
+<input id="type" placeholder="Type (Government / Private / NGO)">
+
+<input id="city" placeholder="City">
+
+<input id="pincode" placeholder="Pincode">
+
+<input id="staff" placeholder="Staff Incharge Name">
+
+<input id="phone" placeholder="Contact Number">
+
+<input id="email" placeholder="Email ID">
+
+<input id="latitude" placeholder="Latitude (from Google Maps)">
+
+<input id="longitude" placeholder="Longitude (from Google Maps)">
+
+<input id="image" placeholder="Hospital / Blood bank image URL">
+
+<h3>🩸 Blood Units Available</h3>
+
+<input id="aPos" placeholder="A+ Units">
+<input id="aNeg" placeholder="A- Units">
+<input id="bPos" placeholder="B+ Units">
+<input id="bNeg" placeholder="B- Units">
+<input id="oPos" placeholder="O+ Units">
+<input id="oNeg" placeholder="O- Units">
+<input id="abPos" placeholder="AB+ Units">
+<input id="abNeg" placeholder="AB- Units">
+
+<input id="price" placeholder="Price per Unit (₹)">
+
+<button onclick="save()">Save Hospital</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+
+function save(){
+
+ let h = {
+
+  name:document.getElementById("name").value,
+  type:document.getElementById("type").value,
+  city:document.getElementById("city").value.toLowerCase(),
+  pincode:document.getElementById("pincode").value,
+
+  staff:document.getElementById("staff").value,
+  phone:document.getElementById("phone").value,
+  email:document.getElementById("email").value,
+
+  lat:document.getElementById("latitude").value,
+  lon:document.getElementById("longitude").value,
+
+  img:document.getElementById("image").value,
+
+  price:document.getElementById("price").value,
+
+  blood:{
+    "A+":document.getElementById("aPos").value || 0,
+    "A-":document.getElementById("aNeg").value || 0,
+    "B+":document.getElementById("bPos").value || 0,
+    "B-":document.getElementById("bNeg").value || 0,
+    "O+":document.getElementById("oPos").value || 0,
+    "O-":document.getElementById("oNeg").value || 0,
+    "AB+":document.getElementById("abPos").value || 0,
+    "AB-":document.getElementById("abNeg").value || 0
+  }
+ };
+
+ // get existing hospitals
+ let list = JSON.parse(localStorage.getItem("liveHospitals") || "[]");
+
+ list.push(h);
+
+ localStorage.setItem("liveHospitals", JSON.stringify(list));
+
+ document.getElementById("msg").innerHTML = 
+ "✔ Saved Successfully. It will show in Blood Availability search page.";
+
+}
+</script>
+
+</body>
+</html>

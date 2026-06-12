@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medicine Delivery</title>
+
+<style>
+body{text-align:center;background:#e8f7ff;font-family:Arial;}
+.container{width:700px;margin:40px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 0 12px gray;}
+input,textarea{width:90%;padding:8px;margin-top:8px;}
+button{padding:10px 16px;border:none;background:#0f4c81;color:white;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<h1>🏠 Medicine Home Delivery</h1>
+
+<div class="container">
+
+<input id="cust" placeholder="Enter Your Name">
+<input id="mob" placeholder="Mobile Number">
+
+<textarea id="addr" placeholder="Delivery Address"></textarea>
+
+<input id="med" placeholder="Medicine Name">
+
+<button onclick="order()">Place Order</button>
+
+<p id="out"></p>
+
+</div>
+
+<script>
+function order(){
+ let name=document.getElementById("cust").value;
+
+ document.getElementById("out").innerHTML =
+ "✔ Order placed successfully. Thank you " + name;
+}
+</script>
+
+</body>
+</html>

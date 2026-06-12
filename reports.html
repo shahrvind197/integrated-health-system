@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Health Reports</title>
+
+<style>
+body{text-align:center;background:#f0fff0;font-family:Arial;}
+.container{width:700px;margin:40px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 0 12px gray;}
+input{width:90%;padding:8px;margin-top:8px;}
+button{padding:10px 16px;border:none;background:#0f4c81;color:white;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<h1>🗂 Health ID & Report Upload</h1>
+
+<div class="container">
+
+<input id="hid" placeholder="Create Health ID">
+
+<input type="file" id="file">
+
+<button onclick="upload()">Upload Report</button>
+
+<p id="info"></p>
+
+</div>
+
+<script>
+function upload(){
+ let id=document.getElementById("hid").value;
+ document.getElementById("info").innerHTML =
+ "✔ Report uploaded successfully for Health ID: " + id;
+}
+</script>
+
+</body>
+</html>

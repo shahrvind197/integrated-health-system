@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Online Appointment</title>
+
+<style>
+body{text-align:center;background:#e8f7ff;font-family:Arial;}
+.container{width:700px;margin:40px auto;background:white;padding:20px;border-radius:12px;box-shadow:0 0 12px gray;}
+input,select{width:90%;padding:8px;margin-top:8px;}
+button{padding:10px 16px;border:none;background:#0f4c81;color:white;border-radius:8px;}
+</style>
+</head>
+
+<body>
+
+<h1>📅 Book Online Appointment</h1>
+
+<div class="container">
+
+<input id="pname" placeholder="Enter Patient Name">
+
+<select id="dept">
+<option>General Physician</option>
+<option>Cardiology</option>
+<option>Orthopedic</option>
+<option>Pediatrics</option>
+<option>Gynecology</option>
+</select>
+
+<input type="date" id="date">
+
+<button onclick="book()">Book Appointment</button>
+
+<p id="msg"></p>
+
+</div>
+
+<script>
+function book(){
+ let name=document.getElementById("pname").value;
+ let dept=document.getElementById("dept").value;
+ let date=document.getElementById("date").value;
+
+ document.getElementById("msg").innerHTML =
+ "✔ Appointment booked for " + name + " in " + dept + " on " + date;
+}
+</script>
+
+</body>
+</html>

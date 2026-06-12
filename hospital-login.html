@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Hospital Login</title>
+</head>
+
+<body>
+
+<h1>Hospital Login</h1>
+
+<input id="email" placeholder="Email"><br><br>
+<input id="pass" type="password" placeholder="Password"><br><br>
+
+<button onclick="login()">Login</button>
+
+<p id="msg"></p>
+
+<script>
+
+let hospitals = [
+ {email:"baptist@gmail.com", pass:"1234", name:"Baptist Hospital"},
+ {email:"aster@gmail.com", pass:"1111", name:"Aster CMI Hospital"},
+ {email:"manipal@gmail.com", pass:"2222", name:"Manipal Hospital"}
+];
+
+function login(){
+
+ let e = document.getElementById("email").value;
+ let p = document.getElementById("pass").value;
+
+ let user = hospitals.find(h => h.email == e && h.pass == p);
+
+ if(user){
+    localStorage.setItem("loggedHospital", user.name);
+    window.location.href = "update-stock.html";
+ }else{
+    document.getElementById("msg").innerHTML = "Invalid login";
+ }
+}
+
+</script>
+
+</body>
+</html>
